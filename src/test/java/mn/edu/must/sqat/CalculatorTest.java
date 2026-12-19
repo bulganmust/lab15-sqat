@@ -67,8 +67,33 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: тэгээр хуваах")
     void divideByZero() {
-        assertThrows(
+        IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", exception.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хүртвэр")
+    void divideNegativeDividend() {
+        assertEquals(-2, calc.divide(-7, 3));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваарь")
+    void divideNegativeDivisor() {
+        assertEquals(-2, calc.divide(7, -3));
+    }
+
+    @Test
+    @DisplayName("multiply: хоёр сөрөг тоо")
+    void multiplyTwoNegatives() {
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("divide: тэгийг хуваах")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
     }
 }
