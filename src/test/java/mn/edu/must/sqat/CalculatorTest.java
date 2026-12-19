@@ -96,4 +96,28 @@ class CalculatorTest {
     void divideZeroDividend() {
         assertEquals(0, calc.divide(0, 5));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 0.000001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг")
+    void percentZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(10, 0), 0.000001);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentFractional() {
+        assertEquals(100.0 / 3, calc.percentOf(1, 3), 0.000001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хүртвэр тэг")
+    void percentZeroNumerator() {
+        assertEquals(0.0, calc.percentOf(0, 5), 0.000001);
+    }
 }
